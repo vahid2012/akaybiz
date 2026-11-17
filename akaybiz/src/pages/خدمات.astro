@@ -1,0 +1,135 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+
+const breadcrumbItems = [
+  { name: 'خانه', url: '/' },
+  { name: 'خدمات', url: '/خدمات' },
+];
+
+const services = [
+  {
+    title: 'تور نمایشگاهی',
+    slug: 'تور-نمایشگاهی',
+    desc: 'حضور هدفمند در نمایشگاه‌های بین‌المللی با غرفه، جلسات B2B و مترجم تخصصی. آکای بیزینس فرآیند ثبت‌نام، بلیت پذیرش، ترانسفر و اقامت را کامل مدیریت می‌کند.',
+    image: 'https://images.pexels.com/photos/19425033/pexels-photo-19425033.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    alt: 'تصویر یک سالن نمایشگاه تجاری شلوغ با غرفه‌ها و بازدیدکنندگان',
+  },
+  {
+    title: 'تور بازاریابی',
+    slug: 'تور-بازاریابی',
+    desc: 'سفرهای بازاریابی و تحقیق بازار با جلسات B2B ترتیب‌شده با خریداران هدف. شامل بازدید از بازارهای عمده، بررسی رقبا و مشاوره صادراتی.',
+    image: 'https://images.pexels.com/photos/7947854/pexels-photo-7947854.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    alt: 'تصویر گزارش تحقیق بازار با نمودار میله‌ای و تحلیل روندهای بازار',
+  },
+  {
+    title: 'ویزای تجاری',
+    slug: 'ویزای-تجاری',
+    desc: 'اخذ ویزای تجاری با دعوت‌نامه رسمی برای روسیه، قطر و سایر مقاصد. آکای بیزینس فرآیند ویزا را از ابتدا تا انتها مدیریت می‌کند.',
+    image: 'https://images.pexels.com/photos/33497885/pexels-photo-33497885.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    alt: 'تصویر گذرنامه و بلیت سفر نماد سفر بین‌المللی',
+  },
+  {
+    title: 'سفر کاری و شرکتی',
+    slug: 'سفر-کاری-شرکتی',
+    desc: 'سفرهای کاری و شرکتی با برنامه‌ریزی اختصاصی برای مدیران و تیم‌های تجاری. شامل اقامت لوکس، ترانسفر VIP و برنامه‌ریزی دقیق جلسات.',
+    image: 'https://images.pexels.com/photos/5778470/pexels-photo-5778470.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    alt: 'تصویر تاجاران در سفر کاری لوکس با لباس رسمی',
+  },
+];
+---
+
+<Layout
+  title="خدمات آکای بیزینس | تور نمایشگاهی، تور بازاریابی، ویزای تجاری و سفر کاری"
+  description="آکای بیزینس چهار خدمت تخصصی ارائه می‌دهد: تور نمایشگاهی، تور بازاریابی، ویزای تجاری و سفر کاری شرکتی. برای استعلام قیمت تماس بگیرید."
+>
+  <section class="hero">
+    <div class="hero-bg">
+      <img src="https://images.pexels.com/photos/19425033/pexels-photo-19425033.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="تصویر سالن نمایشگاه تجاری" loading="eager" fetchpriority="high" />
+    </div>
+    <div class="container hero-content">
+      <h1>خدمات آکای بیزینس</h1>
+      <p>چهار خدمت تخصصی برای تجار، تولیدکنندگان و شرکت‌های صادراتی ایرانی. از تور نمایشگاهی تا ویزای تجاری، همه در یک بسته کامل.</p>
+    </div>
+  </section>
+
+  <div class="container section">
+    <Breadcrumbs items={breadcrumbItems} />
+
+    <div class="quick-answer">
+      <h2>پاسخ سریع</h2>
+      <p>آکای بیزینس چهار خدمت تخصصی ارائه می‌دهد: تور نمایشگاهی (حضور در نمایشگاه‌های بین‌المللی با مترجم)، تور بازاریابی (جلسات B2B با خریداران هدف)، ویزای تجاری (دعوت‌نامه و فرآیند ویزا) و سفر کاری شرکتی (برنامه‌ریزی اختصاصی برای مدیران). برای تورهای تجاری ارومیه می‌توانید از خدمات <a href="https://www.urummarkaz.ir/business-tours" target="_blank" rel="noopener">تورهای تجاری اروم مرکز</a> نیز استفاده کنید.</p>
+    </div>
+
+    <div class="services-grid">
+      {services.map(s => (
+        <a href={`/خدمات/${s.slug}`} class="card service-detail-card">
+          <div class="service-detail-img">
+            <img src={s.image} alt={s.alt} loading="lazy" />
+          </div>
+          <div class="service-detail-body">
+            <h2>{s.title}</h2>
+            <p>{s.desc}</p>
+            <span class="service-detail-link">اطلاعات بیشتر ←</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+
+  .service-detail-card {
+    overflow: hidden;
+  }
+
+  .service-detail-img {
+    height: 200px;
+    overflow: hidden;
+  }
+
+  .service-detail-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s;
+  }
+
+  .service-detail-card:hover .service-detail-img img {
+    transform: scale(1.08);
+  }
+
+  .service-detail-body {
+    padding: 1.5rem;
+  }
+
+  .service-detail-body h2 {
+    font-size: 1.3rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .service-detail-body p {
+    color: var(--gray-600);
+    font-size: 0.9rem;
+    line-height: 1.7;
+    margin-bottom: 1rem;
+  }
+
+  .service-detail-link {
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  @media (max-width: 768px) {
+    .services-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

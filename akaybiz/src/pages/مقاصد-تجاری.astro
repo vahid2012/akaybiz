@@ -1,0 +1,119 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { destinations } from '../data/destinations';
+
+const breadcrumbItems = [
+  { name: 'خانه', url: '/' },
+  { name: 'مقاصد تجاری', url: '/مقاصد-تجاری' },
+];
+---
+
+<Layout
+  title="مقاصد تجاری آکای بیزینس | ۱۰ مقصد صادراتی و نمایشگاهی"
+  description="مقاصد تجاری آکای بیزینس شامل استانبول، آنتالیا، ارمنستان، باکو، روسیه، عراق، قطر، عمان، امارات و تاجیکستان. تور تجاری با مترجم تخصصی و جلسات B2B."
+>
+  <section class="hero">
+    <div class="hero-bg">
+      <img src="https://images.pexels.com/photos/38877911/pexels-photo-38877911.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="تصویر افق شهر استانبول با تنگه بسفر" loading="eager" fetchpriority="high" />
+    </div>
+    <div class="container hero-content">
+      <h1>مقاصد تجاری آکای بیزینس</h1>
+      <p>۱۰ مقصد کلیدی با فرصت‌های صادراتی، نمایشگاهی و بازاریابی. هر مقصد شامل جدول هزینه اختصاصی، نمایشگاه‌های مرتبط و فرصت‌های تجاری است.</p>
+    </div>
+  </section>
+
+  <div class="container section">
+    <Breadcrumbs items={breadcrumbItems} />
+    <div class="quick-answer">
+      <h2>پاسخ سریع</h2>
+      <p>آکای بیزینس تور تجاری به ۱۰ مقصد کلیدی منطقه ارائه می‌دهد: استانبول، آنتالیا، ارمنستان، باکو، روسیه، عراق، قطر، عمان، امارات و تاجیکستان. هر تور شامل جلسات B2B، مترجم تخصصی، ترانسفر و هتل است. هزینه تورها از ۲۳۳ دلار (تاجیکستان) تا ۷۵۰ دلار (روسیه) متغیر است.</p>
+    </div>
+
+    <div class="dest-grid">
+      {destinations.map(d => (
+        <a href={`/${d.slug}`} class="card dest-tile">
+          <div class="dest-tile-img">
+            <img src={d.heroImage} alt={d.heroImageAlt} loading="lazy" />
+          </div>
+          <div class="dest-tile-body">
+            <h2>{d.name}</h2>
+            <p class="dest-tile-tagline">{d.tagline}</p>
+            <p class="dest-tile-desc">{d.quickAnswer.substring(0, 120)}...</p>
+            <span class="dest-tile-link">مشاهده تور تجاری {d.name} ←</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .dest-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+
+  .dest-tile {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .dest-tile-img {
+    height: 220px;
+    overflow: hidden;
+  }
+
+  .dest-tile-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s;
+  }
+
+  .dest-tile:hover .dest-tile-img img {
+    transform: scale(1.08);
+  }
+
+  .dest-tile-body {
+    padding: 1.5rem;
+  }
+
+  .dest-tile-body h2 {
+    font-size: 1.3rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .dest-tile-tagline {
+    color: var(--gold);
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .dest-tile-desc {
+    color: var(--gray-600);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+
+  .dest-tile-link {
+    color: var(--navy);
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+
+  .dest-tile:hover .dest-tile-link {
+    color: var(--gold);
+  }
+
+  @media (max-width: 768px) {
+    .dest-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

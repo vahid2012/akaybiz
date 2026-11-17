@@ -1,0 +1,107 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import FAQ from '../../components/FAQ.astro';
+import { getCollection, type CollectionEntry } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map(post => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+const { Content } = await post.render();
+
+const breadcrumbItems = [
+  { name: 'خانه', url: '/' },
+  { name: 'بلاگ', url: '/بلاگ' },
+  { name: post.data.title, url: `/بلاگ/${post.slug}` },
+];
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.publishDate,
+  dateModified: post.data.updateDate,
+  author: {
+    '@type': 'Person',
+    name: post.data.author,
+    url: 'https://akaybiz.ir/نویسنده/وحید-قلی-پور',
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'آکای بیزینس',
+    url: 'https://akaybiz.ir',
+  },
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    url: `https://akaybiz.ir/بلاگ/${post.slug}`,
+  },
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: breadcrumbItems.map((item, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: item.name,
+    item: `https://akaybiz.ir${item.url}`,
+  })),
+};
+---
+
+<Layout
+  title={post.data.title}
+  description={post.data.description}
+  schema={[articleSchema, breadcrumbSchema]}
+>
+  <section class="hero">
+    <div class="hero-bg">
+      <img src={post.data.heroImage} alt={post.data.heroImageAlt} loading="eager" fetchpriority="high" />
+    </div>
+    <div class="container hero-content">
+      <h1>{post.data.title}</h1>
+    </div>
+  </section>
+
+  <div class="container section">
+    <Breadcrumbs items={breadcrumbItems} />
+
+    <p class="update-date">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      آخرین به‌روزرسانی: {post.data.updateDate} | نویسنده: {post.data.author}
+    </p>
+
+    <div class="quick-answer">
+      <h2>پاسخ سریع</h2>
+      <p>{post.data.description}</p>
+    </div>
+
+    <article class="prose">
+      <Content />
+
+      {post.data.inContentImage && (
+        <img src={post.data.inContentImage} alt={post.data.inContentImageAlt || ''} loading="lazy" />
+      )}
+    </article>
+
+    <div style="max-width: 800px; margin: 3rem auto; background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%); border-radius: var(--radius-lg); padding: 2.5rem; text-align: center;">
+      <h3 style="color: var(--white);">آماده شروع سفر تجاری هستید؟</h3>
+      <p style="color: var(--gray-300); margin-bottom: 1.5rem;">همین حالا با کارشناسان آکای بیزینس تماس بگیرید.</p>
+      <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <a href="/تماس-با-ما" class="btn btn-gold">استعلام قیمت</a>
+        <a href="https://wa.me/989143403431" target="_blank" rel="noopener" class="btn btn-white">واتساپ</a>
+      </div>
+    </div>
+  </div>
+</Layout>

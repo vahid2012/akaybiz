@@ -1,0 +1,118 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import FAQ from '../../components/FAQ.astro';
+import { services } from '../../data/services';
+
+export function getStaticPaths() {
+  return services.map(s => ({
+    params: { slug: s.slug },
+  }));
+}
+
+const { slug } = Astro.params;
+const service = services.find(s => s.slug === slug);
+
+if (!service) {
+  return Astro.redirect('/404');
+}
+
+const breadcrumbItems = [
+  { name: 'خانه', url: '/' },
+  { name: 'خدمات', url: '/خدمات' },
+  { name: service.title, url: `/خدمات/${service.slug}` },
+];
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: breadcrumbItems.map((item, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: item.name,
+    item: `https://akaybiz.ir${item.url}`,
+  })),
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: service.faqs.map(f => ({
+    '@type': 'Question',
+    name: f.question,
+    acceptedAnswer: { '@type': 'Answer', text: f.answer },
+  })),
+};
+---
+
+<Layout
+  title={`${service.title} آکای بیزینس | ${service.tagline}`}
+  description={service.quickAnswer}
+  schema={[breadcrumbSchema, faqSchema]}
+>
+  <section class="hero">
+    <div class="hero-bg">
+      <img src={service.heroImage} alt={service.heroImageAlt} loading="eager" fetchpriority="high" />
+    </div>
+    <div class="container hero-content">
+      <h1>{service.title}</h1>
+      <p>{service.tagline}</p>
+    </div>
+  </section>
+
+  <div class="container section">
+    <Breadcrumbs items={breadcrumbItems} />
+    <p class="update-date">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      آخرین به‌روزرسانی: {service.updateDate}
+    </p>
+
+    <div class="quick-answer">
+      <h2>پاسخ سریع</h2>
+      <p>{service.quickAnswer}</p>
+    </div>
+
+    <article class="article-content">
+      <h2>درباره {service.title}</h2>
+      <p>{service.description}</p>
+
+      <img src={service.inContentImage} alt={service.inContentImageAlt} loading="lazy" />
+
+      <h2>ویژگی‌های {service.title} آکای بیزینس</h2>
+      <ul>
+        {service.features.map(f => <li>{f}</li>)}
+      </ul>
+
+      <h2>مراحل دریافت {service.title}</h2>
+      <ol>
+        {service.process.map((p, i) => (
+          <li><strong>{i + 1}. {p.step}:</strong> {p.desc}</li>
+        ))}
+      </ol>
+
+      <h2>سوالات متداول</h2>
+      <FAQ items={service.faqs} title="" />
+
+      <div class="cta-inline">
+        <h3>آماده دریافت {service.title} هستید؟</h3>
+        <p>همین حالا با کارشناسان آکای بیزینس تماس بگیرید.</p>
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;">
+          <a href="/تماس-با-ما" class="btn btn-gold">استعلام قیمت</a>
+          <a href="https://wa.me/989143403431" target="_blank" rel="noopener" class="btn btn-navy">واتساپ</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</Layout>
+
+<style>
+  .cta-inline {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem;
+    text-align: center;
+    margin-top: 3rem;
+  }
+  .cta-inline h3 { color: var(--white); margin-bottom: 0.75rem; }
+  .cta-inline p { color: var(--gray-300); margin-bottom: 1.5rem; }
+</style>

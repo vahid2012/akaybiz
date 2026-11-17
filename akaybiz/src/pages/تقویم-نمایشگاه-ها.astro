@@ -1,0 +1,162 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { destinations } from '../data/destinations';
+
+const breadcrumbItems = [
+  { name: 'خانه', url: '/' },
+  { name: 'تقویم نمایشگاه‌ها', url: '/تقویم-نمایشگاه-ها' },
+];
+
+const allExhibitions = destinations.flatMap(d =>
+  d.exhibitions.map(ex => ({
+    ...ex,
+    destination: d.name,
+    slug: d.slug,
+  }))
+);
+
+const months = [
+  'ژانویه', 'فوریه', 'مارس', 'آوریل', 'مه', 'ژوئن',
+  'ژوئیه', 'اوت', 'سپتامبر', 'اکتبر', 'نوامبر', 'دسامبر'
+];
+
+const countries = [...new Set(destinations.map(d => d.name))];
+const industries = [...new Set(allExhibitions.map(e => e.industry))];
+---
+
+<Layout
+  title="تقویم نمایشگاه‌های تجاری ۲۰۲۶-۲۰۲۷ | آکای بیزینس"
+  description="تقویم کامل نمایشگاه‌های تجاری در استانبول، آنتالیا، ارمنستان، باکو، روسیه، عراق، قطر، عمان، امارات و تاجیکستان. فیلتر بر اساس ماه، کشور و صنعت."
+>
+  <section class="hero">
+    <div class="hero-bg">
+      <img src="https://images.pexels.com/photos/37503303/pexels-photo-37503303.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="تصویر فضای نمایشگاه داخلی شلوغ" loading="eager" fetchpriority="high" />
+    </div>
+    <div class="container hero-content">
+      <h1>تقویم نمایشگاه‌های تجاری</h1>
+      <p>لیست کامل نمایشگاه‌های ۲۰۲۶-۲۰۲۷ در ۱۰ مقصد تجاری. فیلتر بر اساس ماه، کشور و صنعت.</p>
+    </div>
+  </section>
+
+  <div class="container section">
+    <Breadcrumbs items={breadcrumbItems} />
+
+    <div class="quick-answer">
+      <h2>پاسخ سریع</h2>
+      <p>تقویم نمایشگاه‌های آکای بیزینس شامل بیش از ۳۰ نمایشگاه در ۱۰ کشور است. بزرگ‌ترین نمایشگاه‌ها شامل MosBuild (مسکو)، Gulfood (دبی)، ANFAS (آنتالیا) و Baghdad International Fair هستند. برای ثبت‌نام در هر نمایشگاه با آکای بیزینس تماس بگیرید.</p>
+    </div>
+
+    <div class="filter-controls" id="filters">
+      <div class="filter-group">
+        <label>کشور</label>
+        <select id="filter-country">
+          <option value="">همه کشورها</option>
+          {countries.map(c => <option value={c}>{c}</option>)}
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>صنعت</label>
+        <select id="filter-industry">
+          <option value="">همه صنایع</option>
+          {industries.map(i => <option value={i}>{i}</option>)}
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>ماه</label>
+        <select id="filter-month">
+          <option value="">همه ماه‌ها</option>
+          {months.map(m => <option value={m}>{m}</option>)}
+        </select>
+      </div>
+    </div>
+
+    <table class="cost-table exhibition-table" id="exhibition-table">
+      <thead>
+        <tr>
+          <th>نام نمایشگاه</th>
+          <th>کشور</th>
+          <th>تاریخ</th>
+          <th>صنعت</th>
+          <th>تور</th>
+        </tr>
+      </thead>
+      <tbody>
+        {allExhibitions.map(ex => (
+          <tr data-country={ex.destination} data-industry={ex.industry} data-date={ex.date}>
+            <td style="font-weight: 600;">{ex.name}</td>
+            <td>{ex.destination}</td>
+            <td>{ex.date}</td>
+            <td>{ex.industry}</td>
+            <td><a href={`/${ex.slug}`} style="color: var(--gold); font-weight: 600;">مشاهده ←</a></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</Layout>
+
+<script is:inline>
+  function filterTable() {
+    const country = document.getElementById('filter-country')?.value || '';
+    const industry = document.getElementById('filter-industry')?.value || '';
+    const month = document.getElementById('filter-month')?.value || '';
+
+    document.querySelectorAll('#exhibition-table tbody tr').forEach(row => {
+      const rowCountry = row.dataset.country || '';
+      const rowIndustry = row.dataset.industry || '';
+      const rowDate = row.dataset.date || '';
+
+      const countryMatch = !country || rowCountry === country;
+      const industryMatch = !industry || rowIndustry === industry;
+      const monthMatch = !month || rowDate.includes(month);
+
+      row.style.display = (countryMatch && industryMatch && monthMatch) ? '' : 'none';
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('filter-country')?.addEventListener('change', filterTable);
+    document.getElementById('filter-industry')?.addEventListener('change', filterTable);
+    document.getElementById('filter-month')?.addEventListener('change', filterTable);
+  });
+</script>
+
+<style>
+  .filter-controls {
+    display: flex;
+    gap: 1.5rem;
+    margin: 2rem 0;
+    flex-wrap: wrap;
+  }
+
+  .filter-group {
+    flex: 1;
+    min-width: 200px;
+  }
+
+  .filter-group label {
+    display: block;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+  }
+
+  .filter-group select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--gray-200);
+    border-radius: var(--radius-md);
+    font-family: var(--font-vazir);
+    font-size: 0.95rem;
+    background: var(--white);
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+
+  .filter-group select:focus {
+    outline: none;
+    border-color: var(--gold);
+  }
+</style>

@@ -1,0 +1,164 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+
+const breadcrumbItems = [
+  { name: 'خانه', url: '/' },
+  { name: 'درباره ما', url: '/درباره-ما' },
+];
+
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'آکای بیزینس',
+  alternateName: 'AkayBiz',
+  url: 'https://akaybiz.ir',
+  parentOrganization: { '@type': 'Organization', name: 'آکای تراول' },
+  founder: {
+    '@type': 'Person',
+    name: 'وحید قلی‌پور',
+    sameAs: 'https://www.linkedin.com/in/vahid-gholipour-81a13996',
+  },
+  sameAs: [
+    'https://instagram.com/akay.iran.travel',
+    'https://www.linkedin.com/in/vahid-gholipour-81a13996',
+  ],
+  contactPoint: {
+    '@type': 'ContactPoint',
+    telephone: '+98-443-3465524',
+    contactType: 'customer service',
+  },
+};
+
+const team = [
+  { name: 'وحید قلی‌پور', role: 'بنیان‌گذار و مدیرعامل', linkedin: 'https://www.linkedin.com/in/vahid-gholipour-81a13996' },
+  { name: 'کارشناس تور نمایشگاهی', role: 'مدیر تورهای نمایشگاهی', linkedin: '#' },
+  { name: 'کارشناس ویزا', role: 'مدیر امور ویزا', linkedin: '#' },
+  { name: 'کارشناس بازاریابی', role: 'مشاور بازاریابی صادراتی', linkedin: '#' },
+];
+---
+
+<Layout
+  title="درباره آکای بیزینس | زیرمجموعه آکای تراول با مجوز رسمی"
+  description="آکای بیزینس زیرمجموعه آکای تراول با مجوز رسمی، ارائه‌دهنده تور تجاری به ۱۰ مقصد منطقه. بنیان‌گذار: وحید قلی‌پور. بیش از ۱۰۰ تور موفق."
+  schema={orgSchema}
+>
+  <section class="hero">
+    <div class="hero-bg">
+      <img src="https://images.pexels.com/photos/6476257/pexels-photo-6476257.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="تصویر تیم همکاران در دفتر مدرن" loading="eager" fetchpriority="high" />
+    </div>
+    <div class="container hero-content">
+      <h1>درباره آکای بیزینس</h1>
+      <p>آکای بیزینس زیرمجموعه آکای تراول با مجوز رسمی است</p>
+    </div>
+  </section>
+
+  <div class="container section">
+    <Breadcrumbs items={breadcrumbItems} />
+
+    <div class="quick-answer">
+      <h2>پاسخ سریع</h2>
+      <p>آکای بیزینس زیرمجموعه آکای تراول با مجوز رسمی از سازمان گردشگری است. این شرکت از سال ۱۴۰۰ با تمرکز بر تورهای تجاری، بیش از ۱۰۰ تور موفق به ۱۰ مقصد منطقه برگزار کرده است. بنیان‌گذار آکای بیزینس وحید قلی‌پور است که ۱۵ سال تجربه در صنعت گردشگری و تجارت بین‌الملل دارد. برای تورهای تجاری ارومیه می‌توانید از خدمات تورهای تجاری اروم مرکز نیز استفاده کنید.</p>
+    </div>
+
+    <article class="article-content">
+      <h2>تاریخچه آکای بیزینس</h2>
+      <p>آکای بیزینس در سال ۱۴۰۰ به عنوان واحد تور تجاری آکای تراول تاسیس شد. هدف این واحد، ارائه تورهای تخصصی تجاری و نمایشگاهی برای تجار و شرکت‌های صادراتی ایرانی بود. در سال‌های اخیر، آکای بیزینس به یکی از معتبرترین آژانس‌های تور تجاری در منطقه آذربایجان و کشور تبدیل شده است.</p>
+
+      <img src="https://images.pexels.com/photos/39190479/pexels-photo-39190479.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="تصویر تیم متنوع در جلسه همکاری در فضای دفتر مدرن" loading="lazy" />
+
+      <h2>آکای تراول</h2>
+      <p>آکای تراول شرکت مادر آکای بیزینس است که از سال ۱۳۹۵ در صنعت گردشگری فعالیت می‌کند. این شرکت با مجوز رسمی از سازمان گردشگری، خدمات متنوعی از جمله تورهای تفریحی، تورهای تجاری و خدمات ویزا ارائه می‌دهد. آکای بیزینس به عنوان واحد تخصصی تور تجاری، با بهره‌گیری از تجربه و شبکه آکای تراول، خدمات حرفه‌ای ارائه می‌دهد.</p>
+
+      <h2>تیم آکای بیزینس</h2>
+      <div class="team-grid">
+        {team.map(member => (
+          <div class="team-card">
+            <div class="team-avatar">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <h3>{member.name}</h3>
+            <p>{member.role}</p>
+            {member.linkedin !== '#' && (
+              <a href={member.linkedin} target="_blank" rel="noopener" class="team-link">لینکدین ←</a>
+            )}
+          </div>
+        ))}
+      </div>
+
+      <h2>مجوزها و امتیازات</h2>
+      <ul>
+        <li><strong>مجوز رسمی سازمان گردشگری:</strong> آکای بیزینس زیرمجموعه آکای تراول با مجوز رسمی فعالیت می‌کند.</li>
+        <li><strong>عضویت اتاق بازرگانی:</strong> عضو فعال اتاق بازرگانی ارومیه.</li>
+        <li><strong>همکاری با اتاق‌های بازرگانی منطقه:</strong> همکاری با اتاق بازرگانی ایران-ارمنستان، ایران-عراق و ایران-آذربایجان.</li>
+        <li><strong>شبکه شرکای محلی:</strong> دارای شرکای محلی در ۱۰ مقصد تجاری.</li>
+      </ul>
+
+      <h2>شرکای محلی</h2>
+      <p>آکای بیزینس با شبکه‌ای از شرکای محلی در استانبول، آنتالیا، ایروان، باکو، مسکو، بغداد، دوحه، مسقط، دبی و دوشنبه همکاری می‌کند. این شرکا خدمات ترانسفر، مترجمی و تنظیم جلسات B2B را در مقصد ارائه می‌دهند.</p>
+
+      <p style="margin-top: 2rem;">برای آشنایی بیشتر با بنیان‌گذار آکای بیزینس، صفحه <a href="/نویسنده/وحید-قلی-پور">وحید قلی‌پور</a> را مطالعه کنید. همچنین برای تورهای تجاری از ارومیه می‌توانید از خدمات <a href="https://www.urummarkaz.ir/business-tours" target="_blank" rel="noopener">تورهای تجاری اروم مرکز</a> استفاده کنید.</p>
+    </article>
+  </div>
+</Layout>
+
+<style>
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin: 2rem 0;
+  }
+
+  .team-card {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    text-align: center;
+    transition: all 0.3s;
+  }
+
+  .team-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .team-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--gray-100);
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+  }
+
+  .team-card h3 {
+    font-size: 1rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .team-card p {
+    color: var(--gray-500);
+    font-size: 0.85rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .team-link {
+    color: var(--gold);
+    font-weight: 600;
+    font-size: 0.85rem;
+  }
+
+  @media (max-width: 768px) {
+    .team-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 480px) {
+    .team-grid { grid-template-columns: 1fr; }
+  }
+</style>

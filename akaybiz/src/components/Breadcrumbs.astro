@@ -1,0 +1,38 @@
+---
+export interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
+
+export interface Props {
+  items: BreadcrumbItem[];
+}
+
+const { items } = Astro.props;
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map((item, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: item.name,
+    item: `https://akaybiz.ir${item.url}`,
+  })),
+};
+---
+
+<nav class="breadcrumbs" aria-label="مسیر صفحه">
+  {items.map((item, index) => (
+    <>
+      {index > 0 && <span>/</span>}
+      {index === items.length - 1 ? (
+        <span style="color: var(--gray-600); font-weight: 500;">{item.name}</span>
+      ) : (
+        <a href={item.url}>{item.name}</a>
+      )}
+    </>
+  ))}
+</nav>
+
+<script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />

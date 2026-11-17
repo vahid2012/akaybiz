@@ -1,0 +1,122 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { getCollection } from 'astro:content';
+
+const breadcrumbItems = [
+  { name: 'خانه', url: '/' },
+  { name: 'بلاگ', url: '/بلاگ' },
+];
+
+const posts = (await getCollection('blog')).sort((a, b) => {
+  return new Date(b.data.publishDate).getTime() - new Date(a.data.publishDate).getTime();
+});
+---
+
+<Layout
+  title="بلاگ آکای بیزینس | راهنمای سفر تجاری و صادرات"
+  description="مقالات تخصصی درباره تور تجاری، نمایشگاه‌ها، صادرات و فرصت‌های تجاری در استانبول، آنتالیا، ارمنستان، باکو، روسیه، عراق، قطر، عمان، امارات و تاجیکستان."
+>
+  <section class="hero">
+    <div class="hero-bg">
+      <img src="https://images.pexels.com/photos/5716025/pexels-photo-5716025.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="تصویر دست‌هایی که نمودارهای تجاری را بررسی می‌کنند" loading="eager" fetchpriority="high" />
+    </div>
+    <div class="container hero-content">
+      <h1>بلاگ آکای بیزینس</h1>
+      <p>راهنمای تخصصی سفر تجاری، نمایشگاه‌ها و فرصت‌های صادراتی</p>
+    </div>
+  </section>
+
+  <div class="container section">
+    <Breadcrumbs items={breadcrumbItems} />
+
+    <div class="quick-answer">
+      <h2>پاسخ سریع</h2>
+      <p>بلاگ آکای بیزینس شامل ۱۰ مقاله تخصصی درباره تور تجاری به ۱۰ مقصد منطقه است. هر مقاله شامل راهنمای هزینه، نمایشگاه‌ها، فرصت‌های صادراتی و تجربه عملیاتی آکای بیزینس است. موضوعات از تور نمایشگاه مبلمان استانبول تا صادرات به عراق را پوشش می‌دهند.</p>
+    </div>
+
+    <div class="blog-grid">
+      {posts.map(post => (
+        <a href={`/بلاگ/${post.slug}`} class="card blog-card">
+          <div class="blog-card-img">
+            <img src={post.data.heroImage} alt={post.data.heroImageAlt} loading="lazy" />
+          </div>
+          <div class="blog-card-body">
+            <span class="blog-date">{post.data.publishDate}</span>
+            <h2>{post.data.title}</h2>
+            <p>{post.data.description}</p>
+            <span class="blog-link">ادامه مطلب ←</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+
+  .blog-card {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .blog-card-img {
+    height: 200px;
+    overflow: hidden;
+  }
+
+  .blog-card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s;
+  }
+
+  .blog-card:hover .blog-card-img img {
+    transform: scale(1.08);
+  }
+
+  .blog-card-body {
+    padding: 1.5rem;
+  }
+
+  .blog-date {
+    font-size: 0.8rem;
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  .blog-card-body h2 {
+    font-size: 1.15rem;
+    margin: 0.5rem 0;
+    line-height: 1.4;
+  }
+
+  .blog-card-body p {
+    color: var(--gray-600);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+
+  .blog-link {
+    color: var(--gold);
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+
+  @media (max-width: 900px) {
+    .blog-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 600px) {
+    .blog-grid { grid-template-columns: 1fr; }
+  }
+</style>

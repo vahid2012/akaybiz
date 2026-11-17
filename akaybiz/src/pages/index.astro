@@ -1,0 +1,392 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { destinations } from '../data/destinations';
+
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'آکای بیزینس',
+  alternateName: 'AkayBiz',
+  url: 'https://akaybiz.ir',
+  description: 'آژانس تور تجاری تخصصی برای نمایشگاه‌ها، بازاریابی و سفرهای کاری شرکتی',
+  parentOrganization: {
+    '@type': 'Organization',
+    name: 'آکای تراول',
+  },
+  founder: {
+    '@type': 'Person',
+    name: 'وحید قلی‌پور',
+    sameAs: 'https://www.linkedin.com/in/vahid-gholipour-81a13996',
+  },
+  sameAs: [
+    'https://instagram.com/akay.iran.travel',
+    'https://www.linkedin.com/in/vahid-gholipour-81a13996',
+  ],
+  contactPoint: {
+    '@type': 'ContactPoint',
+    telephone: '+98-443-3465524',
+    contactType: 'customer service',
+    areaServed: 'IR',
+    availableLanguage: ['Persian', 'Turkish', 'English'],
+  },
+  address: {
+    '@type': 'PostalAddress',
+    addressCountry: 'IR',
+    addressRegion: 'آذربایجان غربی',
+    addressLocality: 'ارومیه',
+    streetAddress: 'خیابان امام، مرکز تجاری آکای',
+  },
+};
+
+const services = [
+  {
+    title: 'تور نمایشگاهی',
+    desc: 'حضور هدفمند در نمایشگاه‌های بین‌المللی با غرفه، جلسات B2B و مترجم تخصصی',
+    icon: 'M3 3h18v18H3zM3 9h18M9 21V9',
+    href: '/خدمات/تور-نمایشگاهی',
+  },
+  {
+    title: 'تور بازاریابی',
+    desc: 'سفرهای بازاریابی و تحقیق بازار با جلسات B2B ترتیب‌شده با خریداران هدف',
+    icon: 'M3 3v18h18M7 12l4-4 4 4 6-6',
+    href: '/خدمات/تور-بازاریابی',
+  },
+  {
+    title: 'ویزای تجاری',
+    desc: 'اخذ ویزای تجاری با دعوت‌نامه رسمی برای روسیه، قطر و سایر مقاصد',
+    icon: 'M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11',
+    href: '/خدمات/ویزای-تجاری',
+  },
+  {
+    title: 'سفر کاری شرکتی',
+    desc: 'سفرهای کاری و شرکتی با برنامه‌ریزی اختصاصی برای مدیران و تیم‌های تجاری',
+    icon: 'M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM22 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75',
+    href: '/خدمات/سفر-کاری-شرکتی',
+  },
+];
+
+const whyAkayBiz = [
+  { title: 'مجوز رسمی', desc: 'آکای بیزینس زیرمجموعه آکای تراول با مجوز رسمی از سازمان گردشگری' },
+  { title: 'مترجم تخصصی', desc: 'مترجم صنعتی در تمام جلسات B2B برای ارتباط دقیق و حرفه‌ای' },
+  { title: 'شبکه واردکنندگان', desc: 'دسترسی به شبکه واردکنندگان در ۱۰ مقصد کلیدی منطقه' },
+  { title: 'تجربه عملیاتی', desc: 'بیش از ۱۰۰ تور تجاری موفق با قرارداد صادراتی منعقد شده' },
+  { title: 'پشتیبانی کامل', desc: 'از ویزا و پرواز تا جلسات تجاری و ترانسفر، همه در یک بسته' },
+  { title: 'گزارش‌گیری', desc: 'گزارش کامل از جلسات، غرفه‌ها و فرصت‌های تجاری پس از تور' },
+];
+
+const heroImage = 'https://images.pexels.com/photos/6918529/pexels-photo-6918529.jpeg?auto=compress&cs=tinysrgb&h=650&w=940';
+---
+
+<Layout
+  title="تور تجاری آکای بیزینس | از ایده تا قرارداد، همراه شما در سفر کاری"
+  description="آکای بیزینس زیرمجموعه آکای تراول، ارائه‌دهنده تور تجاری، تور نمایشگاهی و سفر کاری به استانبول، آنتالیا، ارمنستان، باکو، روسیه، عراق، قطر، عمان، امارات و تاجیکستان. استعلام قیمت تور تجاری."
+  schema={orgSchema}
+>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg">
+      <img src={heroImage} alt="تصویر دو بازرگان در حال دست دادن در جلسه تجاری" loading="eager" fetchpriority="high" />
+    </div>
+    <div class="container hero-content">
+      <h1>تور تجاری آکای بیزینس | از ایده تا قرارداد، همراه شما در سفر کاری</h1>
+      <p>آکای بیزینس زیرمجموعه آکای تراول با مجوز رسمی، تورهای تجاری، نمایشگاهی و بازاریابی به ۱۰ مقصد کلیدی منطقه را با مترجم تخصصی، جلسات B2B و شبکه واردکنندگان ارائه می‌دهد. بیش از ۱۰۰ تور موفق با قرارداد صادراتی منعقد شده.</p>
+      <div class="hero-cta">
+        <a href="/تماس-با-ما" class="btn btn-gold">استعلام قیمت تور تجاری</a>
+        <a href="/مقاصد-تجاری" class="btn btn-outline" style="color: white; border-color: white;">مشاهده مقاصد</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>خدمات آکای بیزینس</h2>
+        <p>چهار خدمت تخصصی برای تجار، تولیدکنندگان و شرکت‌های صادراتی ایرانی</p>
+        <div class="gold-line"></div>
+      </div>
+      <div class="grid grid-4">
+        {services.map(s => (
+          <a href={s.href} class="card service-card">
+            <div class="service-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d={s.icon} />
+              </svg>
+            </div>
+            <h3>{s.title}</h3>
+            <p>{s.desc}</p>
+            <span class="service-link">اطلاعات بیشتر ←</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Why AkayBiz -->
+  <section class="section bg-gray">
+    <div class="container">
+      <div class="section-header">
+        <h2>چرا آکای بیزینس؟</h2>
+        <p>۶ مزیت کلیدی که ما را از سایر آژانس‌های مسافرتی متمایز می‌کند</p>
+        <div class="gold-line"></div>
+      </div>
+      <div class="grid grid-3">
+        {whyAkayBiz.map(w => (
+          <div class="why-card">
+            <div class="why-check">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <h3>{w.title}</h3>
+            <p>{w.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Destinations Preview -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>مقاصد تجاری ما</h2>
+        <p>۱۰ مقصد کلیدی با فرصت‌های صادراتی و نمایشگاهی متنوع</p>
+        <div class="gold-line"></div>
+      </div>
+      <div class="grid grid-4">
+        {destinations.map(d => (
+          <a href={`/${d.slug}`} class="card dest-card">
+            <div class="dest-card-img">
+              <img src={d.heroImage} alt={d.heroImageAlt} loading="lazy" />
+            </div>
+            <div class="dest-card-body">
+              <h3>{d.name}</h3>
+              <p>{d.tagline}</p>
+              <span class="dest-link">مشاهده تور ←</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Client logos placeholder -->
+  <section class="section-sm bg-navy">
+    <div class="container">
+      <div class="section-header">
+        <h2>اعتماد شرکت‌های ایرانی</h2>
+        <p style="color: var(--gray-300);">بیش از ۱۰۰ شرکت با آکای بیزینس سفر کرده‌اند</p>
+        <div class="gold-line"></div>
+      </div>
+      <div class="client-logos">
+        {Array.from({ length: 6 }).map(() => (
+          <div class="client-logo">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 12h8M12 8v8"/></svg>
+            <span>لوگوی شرکت</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section">
+    <div class="container">
+      <div class="cta-box">
+        <h2>آماده شروع سفر تجاری خود هستید؟</h2>
+        <p>همین حالا با کارشناسان آکای بیزینس تماس بگیرید و تور تجاری اختصاصی خود را رزرو کنید.</p>
+        <div class="cta-buttons">
+          <a href="/تماس-با-ما" class="btn btn-gold">استعلام قیمت تور تجاری</a>
+          <a href="https://wa.me/989143403431" target="_blank" rel="noopener" class="btn btn-navy">تماس در واتساپ</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+  }
+
+  .service-card {
+    padding: 2rem 1.5rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .service-card h3 {
+    margin-bottom: 0.75rem;
+    font-size: 1.2rem;
+  }
+
+  .service-card p {
+    color: var(--gray-600);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+
+  .service-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.25rem;
+    transition: transform 0.3s;
+  }
+
+  .service-card:hover .service-icon {
+    transform: scale(1.1);
+  }
+
+  .service-link {
+    color: var(--gold);
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-top: auto;
+  }
+
+  .why-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    border: 1px solid var(--gray-200);
+    transition: all 0.3s;
+  }
+
+  .why-card:hover {
+    border-color: var(--gold);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-3px);
+  }
+
+  .why-check {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+  }
+
+  .why-card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .why-card p {
+    color: var(--gray-600);
+    font-size: 0.9rem;
+    margin: 0;
+  }
+
+  .dest-card {
+    overflow: hidden;
+  }
+
+  .dest-card-img {
+    height: 180px;
+    overflow: hidden;
+  }
+
+  .dest-card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s;
+  }
+
+  .dest-card:hover .dest-card-img img {
+    transform: scale(1.08);
+  }
+
+  .dest-card-body {
+    padding: 1.25rem;
+  }
+
+  .dest-card-body h3 {
+    font-size: 1.15rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .dest-card-body p {
+    color: var(--gray-600);
+    font-size: 0.85rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .dest-link {
+    color: var(--gold);
+    font-weight: 600;
+    font-size: 0.85rem;
+  }
+
+  .client-logos {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+  }
+
+  .client-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--gray-400);
+    opacity: 0.6;
+    transition: opacity 0.3s;
+  }
+
+  .client-logo:hover {
+    opacity: 1;
+  }
+
+  .client-logo span {
+    font-size: 0.8rem;
+  }
+
+  .cta-box {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    border-radius: var(--radius-xl);
+    padding: 3.5rem;
+    text-align: center;
+  }
+
+  .cta-box h2 {
+    color: var(--white);
+    margin-bottom: 1rem;
+  }
+
+  .cta-box p {
+    color: var(--gray-300);
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 600px) {
+    .cta-box {
+      padding: 2rem 1.5rem;
+    }
+  }
+</style>

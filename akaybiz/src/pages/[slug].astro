@@ -1,0 +1,210 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import FAQ from '../components/FAQ.astro';
+import { destinations } from '../data/destinations';
+
+export function getStaticPaths() {
+  return destinations.map(d => ({
+    params: { slug: d.slug },
+  }));
+}
+
+const { slug } = Astro.params;
+const dest = destinations.find(d => d.slug === slug);
+
+if (!dest) {
+  return Astro.redirect('/404');
+}
+
+const breadcrumbItems = [
+  { name: 'خانه', url: '/' },
+  { name: 'مقاصد تجاری', url: '/مقاصد-تجاری' },
+  { name: dest.name, url: `/${dest.slug}` },
+];
+
+const touristTripSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'TouristTrip',
+  name: `تور تجاری ${dest.name}`,
+  description: dest.description,
+  provider: {
+    '@type': 'Organization',
+    name: 'آکای بیزینس',
+    url: 'https://akaybiz.ir',
+  },
+  touristDestination: {
+    '@type': 'TouristDestination',
+    name: dest.name,
+  },
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: breadcrumbItems.map((item, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: item.name,
+    item: `https://akaybiz.ir${item.url}`,
+  })),
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: dest.faqs.map(f => ({
+    '@type': 'Question',
+    name: f.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: f.answer,
+    },
+  })),
+};
+---
+
+<Layout
+  title={`تور تجاری ${dest.name} | ${dest.tagline}`}
+  description={dest.quickAnswer}
+  schema={[touristTripSchema, breadcrumbSchema, faqSchema]}
+>
+  <section class="hero">
+    <div class="hero-bg">
+      <img src={dest.heroImage} alt={dest.heroImageAlt} loading="eager" fetchpriority="high" />
+    </div>
+    <div class="container hero-content">
+      <h1>تور تجاری {dest.name}</h1>
+      <p>{dest.tagline}</p>
+    </div>
+  </section>
+
+  <div class="container section">
+    <Breadcrumbs items={breadcrumbItems} />
+    <p class="update-date">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      آخرین به‌روزرسانی: {dest.updateDate}
+    </p>
+
+    <div class="quick-answer">
+      <h2>پاسخ سریع</h2>
+      <p>{dest.quickAnswer}</p>
+    </div>
+
+    <article class="article-content">
+      <h2>درباره تور تجاری {dest.name}</h2>
+      <p>{dest.description}</p>
+
+      <img src={dest.inContentImage} alt={dest.inContentImageAlt} loading="lazy" />
+
+      {dest.sections?.map(section => (
+        <Fragment>
+          <h2>{section.heading}</h2>
+          {section.paragraphs.map(p => <p>{p}</p>)}
+        </Fragment>
+      ))}
+
+      <h2>چه چیزی در این سفر به دست می‌آورید؟</h2>
+      <ul>
+        {dest.whatYouGet.map(item => <li>{item}</li>)}
+      </ul>
+
+      <h2>جدول هزینه اختصاصی آکای بیزینس برای تور تجاری {dest.name}</h2>
+      <p>هزینه‌های زیر بر اساس تجربه عملیاتی آکای بیزینس در سازمان تورهای تجاری به {dest.name} محاسبه شده است:</p>
+      <table class="cost-table">
+        <thead>
+          <tr>
+            <th>ردیف</th>
+            <th>شرح هزینه</th>
+            <th>مبلغ تقریبی</th>
+            <th>توضیحات</th>
+          </tr>
+        </thead>
+        <tbody>
+          {dest.costs.map((cost, i) => (
+            <tr>
+              <td>{i + 1}</td>
+              <td>{cost.item}</td>
+              <td style="font-weight: 600; color: var(--navy);">{cost.cost}</td>
+              <td style="color: var(--gray-500); font-size: 0.85rem;">{cost.note || '-'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <div class="info-gain">
+        <h3>چرا این محتوا متفاوت است</h3>
+        <p>جدول هزینه بالا بر اساس تجربه واقعی آکای بیزینس در سازمان بیش از ۱۰۰ تور تجاری به {dest.name} تهیه شده است. این اعداد تقریبی هستند و بسته به فصل، نوع نمایشگاه و سطح خدمات قابل تغییرند. برای استعلام دقیق با کارشناسان ما تماس بگیرید.</p>
+        {dest.expertQuote && (
+          <blockquote style="margin-top: 1rem; border-right: 4px solid var(--gold); padding: 1rem 1.5rem; background: white; border-radius: 8px; color: var(--navy); font-style: italic;">
+            <strong>وحید قلی‌پور، بنیان‌گذار آکای بیزینس:</strong>
+            <br />
+            {dest.expertQuote}
+          </blockquote>
+        )}
+      </div>
+
+      <h2>نمایشگاه‌ها و رویدادهای تجاری {dest.name}</h2>
+      <table class="cost-table">
+        <thead>
+          <tr>
+            <th>نام نمایشگاه</th>
+            <th>تاریخ برگزاری</th>
+            <th>صنعت</th>
+          </tr>
+        </thead>
+        <tbody>
+          {dest.exhibitions.map(ex => (
+            <tr>
+              <td style="font-weight: 600;">{ex.name}</td>
+              <td>{ex.date}</td>
+              <td>{ex.industry}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <h2>مراحل ثبت‌نام در تور تجاری {dest.name}</h2>
+      <ol>
+        <li><strong>تماس و مشاوره اولیه:</strong> با شماره ۰۹۱۴۳۴۰۳۴۳۱ یا ۰۴۴-۳۳۴۶۵۵۲۴ تماس بگیرید تا هدف تجاری شما مشخص شود.</li>
+        <li><strong>تعیین نمایشگاه هدف:</strong> کارشناسان ما بر اساس صنعت شما، مناسب‌ترین نمایشگاه یا بازار را پیشنهاد می‌دهند.</li>
+        <li><strong>تنظیم برنامه سفر:</strong> شامل پرواز، هتل، مترجم و جلسات B2B با خریداران هدف.</li>
+        <li><strong>پردازش ویزا (در صورت نیاز):</strong> آکای بیزینس دعوت‌نامه و فرآیند ویزا را انجام می‌دهد.</li>
+        <li><strong>انجام سفر تجاری:</strong> با همراهی مترجم تخصصی و پشتیبانی کامل آکای بیزینس.</li>
+        <li><strong>گزارش‌گیری پس از تور:</strong> گزارش کامل از جلسات، فرصت‌ها و قراردادهای احتمالی.</li>
+      </ol>
+
+      <h2>سوالات متداول درباره تور تجاری {dest.name}</h2>
+      <FAQ items={dest.faqs} title="" />
+
+      <div class="cta-inline">
+        <h3>آماده شروع سفر تجاری به {dest.name} هستید؟</h3>
+        <p>همین حالا با کارشناسان آکای بیزینس تماس بگیرید.</p>
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;">
+          <a href="/تماس-با-ما" class="btn btn-gold">استعلام قیمت</a>
+          <a href={`https://wa.me/989143403431?text=سلام،%20درخواست%20استعلام%20تور%20تجاری%20${dest.name}`} target="_blank" rel="noopener" class="btn btn-navy">واتساپ</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</Layout>
+
+<style>
+  .cta-inline {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem;
+    text-align: center;
+    margin-top: 3rem;
+  }
+
+  .cta-inline h3 {
+    color: var(--white);
+    margin-bottom: 0.75rem;
+  }
+
+  .cta-inline p {
+    color: var(--gray-300);
+    margin-bottom: 1.5rem;
+  }
+</style>
