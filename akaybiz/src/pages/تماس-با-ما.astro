@@ -120,9 +120,6 @@ const breadcrumbItems = [
             <select id="service" name="service">
               <option value="">انتخاب خدمت</option>
               <option>تور نمایشگاهی</option>
-              <option>تور بازاریابی</option>
-              <option>ویزای تجاری</option>
-              <option>سفر کاری شرکتی</option>
             </select>
           </div>
           <div class="form-group">
@@ -133,8 +130,8 @@ const breadcrumbItems = [
           <p class="form-note">پس از ارسال فرم، کارشناسان ما در کوتاه‌ترین زمان با شما تماس می‌گیرند.</p>
         </form>
         <div id="form-success" style="display:none; padding: 2rem; text-align: center; background: #f0fdf4; border-radius: 12px; border: 1px solid #bbf7d0;">
-          <h3 style="color: #16a34a;">درخواست شما ارسال شد</h3>
-          <p>کارشناسان آکای بیزینس به‌زودی با شما تماس می‌گیرند. برای پاسخ سریع‌تر در واتساپ پیام دهید.</p>
+          <h3 style="color: #16a34a;">پیام آماده ارسال در واتساپ است</h3>
+          <p>برای ثبت درخواست، متن آماده‌شده را در واتساپ ارسال کنید. تا زمانی که دکمه ارسال را در واتساپ نزنید، درخواست به دست کارشناسان ما نمی‌رسد.</p>
           <a href="https://wa.me/989143403431" target="_blank" rel="noopener" class="btn btn-navy" style="margin-top: 1rem;">ارسال در واتساپ</a>
         </div>
       </div>
@@ -154,9 +151,9 @@ const breadcrumbItems = [
     const service = data.get('service');
     const message = data.get('message');
 
-    const waMessage = `سلام آکای بیزینس،%0A%0Aدرخواست استعلام تور تجاری:%0Aنام: ${name}%0Aتلفن: ${phone}%0Aشرکت: ${company || '-'}%0Aمقصد: ${destination || '-'}%0Aخدمت: ${service || '-'}%0Aتوضیحات: ${message || '-'}`;
+    const waMessage = `سلام آکای بیزینس،\n\nدرخواست استعلام تور تجاری/نمایشگاهی:\nنام: ${name}\nتلفن: ${phone}\nشرکت: ${company || '-'}\nمقصد: ${destination || '-'}\nنوع تور: ${service || '-'}\nتوضیحات: ${message || '-'}`;
 
-    window.open(`https://wa.me/989143403431?text=${encodeURIComponent(waMessage).replace(/%2520/g, '%20')}`, '_blank');
+    window.open(`https://wa.me/989143403431?text=${encodeURIComponent(waMessage)}`, '_blank', 'noopener,noreferrer');
 
     form.style.display = 'none';
     document.getElementById('form-success').style.display = 'block';
