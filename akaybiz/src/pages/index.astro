@@ -155,25 +155,6 @@ const heroImage = 'https://images.pexels.com/photos/6918529/pexels-photo-6918529
     </div>
   </section>
 
-  <!-- Client logos placeholder -->
-  <section class="section-sm bg-navy">
-    <div class="container">
-      <div class="section-header">
-        <h2>اعتماد شرکت‌های ایرانی</h2>
-        <p style="color: var(--gray-300);">بیش از ۱۰۰ شرکت با آکای بیزینس سفر کرده‌اند</p>
-        <div class="gold-line"></div>
-      </div>
-      <div class="client-logos">
-        {Array.from({ length: 6 }).map(() => (
-          <div class="client-logo">
-            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 12h8M12 8v8"/></svg>
-            <span>لوگوی شرکت</span>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
   <!-- CTA -->
   <section class="section">
     <div class="container">
@@ -317,32 +298,6 @@ const heroImage = 'https://images.pexels.com/photos/6918529/pexels-photo-6918529
     color: var(--gold);
     font-weight: 600;
     font-size: 0.85rem;
-  }
-
-  .client-logos {
-    display: flex;
-    justify-content: center;
-    gap: 3rem;
-    flex-wrap: wrap;
-    margin-top: 2rem;
-  }
-
-  .client-logo {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.5rem;
-    color: var(--gray-400);
-    opacity: 0.6;
-    transition: opacity 0.3s;
-  }
-
-  .client-logo:hover {
-    opacity: 1;
-  }
-
-  .client-logo span {
-    font-size: 0.8rem;
   }
 
   .cta-box {
