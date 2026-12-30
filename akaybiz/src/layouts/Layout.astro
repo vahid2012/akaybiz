@@ -10,13 +10,15 @@ export interface Props {
   canonical?: string;
   schema?: object | object[];
   activeNav?: string;
+  robots?: string;
 }
 
 const {
   title,
-  description = 'آکای بیزینس | تور تجاری، تور نمایشگاهی و سفرهای کاری شرکتی به استانبول، آنتالیا، ارمنستان، باکو، روسیه، عراق، قطر، عمان، امارات و تاجیکستان.',
+  description = 'آکای بیزینس | برنامه‌ریزی تورهای تجاری و نمایشگاهی به مقاصد منتخب منطقه.',
   canonical,
   schema,
+  robots = 'index, follow',
 } = Astro.props;
 
 const siteUrl = 'https://akaybiz.ir';
@@ -33,7 +35,7 @@ const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
-    <meta name="description" content={description} />
+    <meta name="description" content={description} />\n    <meta name="robots" content={robots} />
     <link rel="canonical" href={canonicalUrl} />
 
     <!-- Open Graph -->

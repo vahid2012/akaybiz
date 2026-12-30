@@ -8,7 +8,7 @@ const orgSchema = {
   name: 'آکای بیزینس',
   alternateName: 'AkayBiz',
   url: 'https://akaybiz.ir',
-  description: 'آژانس تور تجاری تخصصی برای نمایشگاه‌ها، بازاریابی و سفرهای کاری شرکتی',
+  description: 'ارائه‌دهنده تورهای تجاری و نمایشگاهی به مقاصد منتخب منطقه',
   parentOrganization: {
     '@type': 'Organization',
     name: 'آکای تراول',
@@ -41,37 +41,23 @@ const orgSchema = {
 const services = [
   {
     title: 'تور نمایشگاهی',
-    desc: 'حضور هدفمند در نمایشگاه‌های بین‌المللی با غرفه، جلسات B2B و مترجم تخصصی',
+    desc: 'برنامه‌ریزی سفر برای حضور هدفمند در نمایشگاه‌های تخصصی منطقه، با هماهنگی خدمات سفر و اطلاعات موردنیاز پیش از حرکت.',
     icon: 'M3 3h18v18H3zM3 9h18M9 21V9',
     href: '/خدمات/تور-نمایشگاهی',
   },
   {
-    title: 'تور بازاریابی',
-    desc: 'سفرهای بازاریابی و تحقیق بازار با جلسات B2B ترتیب‌شده با خریداران هدف',
+    title: 'تور تجاری',
+    desc: 'سفر کاری متناسب با هدف تجاری شما؛ از انتخاب مقصد و تنظیم برنامه بازدید تا هماهنگی‌های سفر.',
     icon: 'M3 3v18h18M7 12l4-4 4 4 6-6',
-    href: '/خدمات/تور-بازاریابی',
-  },
-  {
-    title: 'ویزای تجاری',
-    desc: 'اخذ ویزای تجاری با دعوت‌نامه رسمی برای روسیه، قطر و سایر مقاصد',
-    icon: 'M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11',
-    href: '/خدمات/ویزای-تجاری',
-  },
-  {
-    title: 'سفر کاری شرکتی',
-    desc: 'سفرهای کاری و شرکتی با برنامه‌ریزی اختصاصی برای مدیران و تیم‌های تجاری',
-    icon: 'M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM22 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75',
-    href: '/خدمات/سفر-کاری-شرکتی',
+    href: '/مقاصد-تجاری',
   },
 ];
 
 const whyAkayBiz = [
-  { title: 'مجوز رسمی', desc: 'آکای بیزینس زیرمجموعه آکای تراول با مجوز رسمی از سازمان گردشگری' },
-  { title: 'مترجم تخصصی', desc: 'مترجم صنعتی در تمام جلسات B2B برای ارتباط دقیق و حرفه‌ای' },
-  { title: 'شبکه واردکنندگان', desc: 'دسترسی به شبکه واردکنندگان در ۱۰ مقصد کلیدی منطقه' },
-  { title: 'تجربه عملیاتی', desc: 'بیش از ۱۰۰ تور تجاری موفق با قرارداد صادراتی منعقد شده' },
-  { title: 'پشتیبانی کامل', desc: 'از ویزا و پرواز تا جلسات تجاری و ترانسفر، همه در یک بسته' },
-  { title: 'گزارش‌گیری', desc: 'گزارش کامل از جلسات، غرفه‌ها و فرصت‌های تجاری پس از تور' },
+  { title: 'انتخاب مقصد هدفمند', desc: 'انتخاب مقصد و برنامه سفر بر اساس صنعت، هدف و زمان‌بندی شما' },
+  { title: 'تمرکز بر نمایشگاه', desc: 'توجه به تاریخ، محل برگزاری و شرایط ثبت‌نام نمایشگاه موردنظر' },
+  { title: 'برنامه‌ریزی سفر', desc: 'بررسی هماهنگی‌های پرواز، اقامت، رفت‌وآمد و زمان‌بندی بازدیدها' },
+  { title: 'شفافیت پیش از سفر', desc: 'دریافت جزئیات خدمات، موارد شامل و هزینه‌ها پیش از نهایی‌کردن سفر' },
 ];
 
 const heroImage = 'https://images.pexels.com/photos/6918529/pexels-photo-6918529.jpeg?auto=compress&cs=tinysrgb&h=650&w=940';
@@ -79,7 +65,7 @@ const heroImage = 'https://images.pexels.com/photos/6918529/pexels-photo-6918529
 
 <Layout
   title="تور تجاری آکای بیزینس | از ایده تا قرارداد، همراه شما در سفر کاری"
-  description="آکای بیزینس زیرمجموعه آکای تراول، ارائه‌دهنده تور تجاری، تور نمایشگاهی و سفر کاری به استانبول، آنتالیا، ارمنستان، باکو، روسیه، عراق، قطر، عمان، امارات و تاجیکستان. استعلام قیمت تور تجاری."
+  description="آکای بیزینس برگزارکننده تورهای تجاری و نمایشگاهی به مقاصد منتخب منطقه است. برای برنامه‌ریزی سفر تجاری، انتخاب نمایشگاه و استعلام خدمات و هزینه‌ها با ما در تماس باشید."
   schema={orgSchema}
 >
   <!-- Hero -->
@@ -89,7 +75,7 @@ const heroImage = 'https://images.pexels.com/photos/6918529/pexels-photo-6918529
     </div>
     <div class="container hero-content">
       <h1>تور تجاری آکای بیزینس | از ایده تا قرارداد، همراه شما در سفر کاری</h1>
-      <p>آکای بیزینس زیرمجموعه آکای تراول با مجوز رسمی، تورهای تجاری، نمایشگاهی و بازاریابی به ۱۰ مقصد کلیدی منطقه را با مترجم تخصصی، جلسات B2B و شبکه واردکنندگان ارائه می‌دهد. بیش از ۱۰۰ تور موفق با قرارداد صادراتی منعقد شده.</p>
+      <p>آکای بیزینس بر برنامه‌ریزی و اجرای تورهای تجاری و نمایشگاهی به مقاصد منتخب منطقه تمرکز دارد. برای انتخاب مقصد، بررسی نمایشگاه‌های مرتبط با صنعت خود و دریافت جزئیات برنامه سفر با کارشناسان ما مشورت کنید.</p>
       <div class="hero-cta">
         <a href="/تماس-با-ما" class="btn btn-gold">استعلام قیمت تور تجاری</a>
         <a href="/مقاصد-تجاری" class="btn btn-outline" style="color: white; border-color: white;">مشاهده مقاصد</a>
@@ -102,7 +88,7 @@ const heroImage = 'https://images.pexels.com/photos/6918529/pexels-photo-6918529
     <div class="container">
       <div class="section-header">
         <h2>خدمات آکای بیزینس</h2>
-        <p>چهار خدمت تخصصی برای تجار، تولیدکنندگان و شرکت‌های صادراتی ایرانی</p>
+        <p>تورهای تجاری و نمایشگاهی برای تجار، تولیدکنندگان و شرکت‌های صادراتی</p>
         <div class="gold-line"></div>
       </div>
       <div class="grid grid-4">
@@ -127,7 +113,7 @@ const heroImage = 'https://images.pexels.com/photos/6918529/pexels-photo-6918529
     <div class="container">
       <div class="section-header">
         <h2>چرا آکای بیزینس؟</h2>
-        <p>۶ مزیت کلیدی که ما را از سایر آژانس‌های مسافرتی متمایز می‌کند</p>
+        <p>مراحل و معیارهای برنامه‌ریزی سفر تجاری</p>
         <div class="gold-line"></div>
       </div>
       <div class="grid grid-3">
@@ -149,7 +135,7 @@ const heroImage = 'https://images.pexels.com/photos/6918529/pexels-photo-6918529
     <div class="container">
       <div class="section-header">
         <h2>مقاصد تجاری ما</h2>
-        <p>۱۰ مقصد کلیدی با فرصت‌های صادراتی و نمایشگاهی متنوع</p>
+        <p>مقاصد منتخب برای سفرهای تجاری و نمایشگاهی</p>
         <div class="gold-line"></div>
       </div>
       <div class="grid grid-4">
@@ -164,25 +150,6 @@ const heroImage = 'https://images.pexels.com/photos/6918529/pexels-photo-6918529
               <span class="dest-link">مشاهده تور ←</span>
             </div>
           </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- Client logos placeholder -->
-  <section class="section-sm bg-navy">
-    <div class="container">
-      <div class="section-header">
-        <h2>اعتماد شرکت‌های ایرانی</h2>
-        <p style="color: var(--gray-300);">بیش از ۱۰۰ شرکت با آکای بیزینس سفر کرده‌اند</p>
-        <div class="gold-line"></div>
-      </div>
-      <div class="client-logos">
-        {Array.from({ length: 6 }).map(() => (
-          <div class="client-logo">
-            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 12h8M12 8v8"/></svg>
-            <span>لوگوی شرکت</span>
-          </div>
         ))}
       </div>
     </div>
@@ -331,32 +298,6 @@ const heroImage = 'https://images.pexels.com/photos/6918529/pexels-photo-6918529
     color: var(--gold);
     font-weight: 600;
     font-size: 0.85rem;
-  }
-
-  .client-logos {
-    display: flex;
-    justify-content: center;
-    gap: 3rem;
-    flex-wrap: wrap;
-    margin-top: 2rem;
-  }
-
-  .client-logo {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.5rem;
-    color: var(--gray-400);
-    opacity: 0.6;
-    transition: opacity 0.3s;
-  }
-
-  .client-logo:hover {
-    opacity: 1;
-  }
-
-  .client-logo span {
-    font-size: 0.8rem;
   }
 
   .cta-box {
