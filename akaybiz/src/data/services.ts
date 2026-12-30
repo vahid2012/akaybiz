@@ -49,7 +49,7 @@ export const services: ServiceDetail[] = [
     updateDate: '۱۴۰۵/۰۸/۲۵',
   },
   {
-    slug: 'تور-بازاریابی',
+    slug: 'تور-تجاری',
     title: 'تور تجاری',
     tagline: 'سفر هدفمند برای پیگیری فرصت‌های تجاری و جلسات کاری',
     heroImage: 'https://images.pexels.com/photos/7947854/pexels-photo-7947854.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
