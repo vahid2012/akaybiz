@@ -1,162 +1,149 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
-import { destinations } from '../data/destinations';
 
-const breadcrumbItems = [
-  { name: 'خانه', url: '/' },
-  { name: 'تقویم نمایشگاه‌ها', url: '/تقویم-نمایشگاه-ها' },
+const breadcrumbItems = [{ name: 'خانه', url: '/' }, { name: 'تقویم نمایشگاه‌ها', url: '/تقویم-نمایشگاه-ها' }];
+
+// تاریخ‌ها فقط از تقویم رسمی برگزارکنندگان ثبت شده‌اند؛ قالب ISO برای فیلتر دقیق ماه.
+const events = [
+  {name:'International Carpet and Flooring Expo 2027',country:'ترکیه',city:'استانبول',start:'2027-01-06',end:'2027-01-09',industry:'فرش و کف‌پوش',venue:'Istanbul Expo Center',source:'https://tuyap.com.tr/en/istanbul/fair-calendar',organizer:'TÜYAP'},
+  {name:'Gulf Print & Pack 2027',country:'امارات',city:'دبی',start:'2027-01-12',end:'2027-01-14',industry:'چاپ و بسته‌بندی',venue:'Dubai World Trade Centre',source:'https://www.dwtc.com/en/events/',organizer:'Dubai World Trade Centre'},
+  {name:'Intersec 2027',country:'امارات',city:'دبی',start:'2027-01-12',end:'2027-01-14',industry:'امنیت و ایمنی',venue:'Dubai World Trade Centre',source:'https://www.dwtc.com/en/events/',organizer:'Dubai World Trade Centre'},
+  {name:'Light + Intelligent Building Middle East 2027',country:'امارات',city:'دبی',start:'2027-01-12',end:'2027-01-14',industry:'ساختمان و روشنایی',venue:'Dubai World Trade Centre',source:'https://www.dwtc.com/en/events/',organizer:'Dubai World Trade Centre'},
+  {name:'International Istanbul Furniture Fair (IIFF) 2027',country:'ترکیه',city:'استانبول',start:'2027-01-19',end:'2027-01-23',industry:'مبلمان و دکوراسیون',venue:'TÜYAP Fair Center و Istanbul Expo Center',source:'https://tuyap.com.tr/en/exhibitions/istanbul-furniture-fair',organizer:'TÜYAP و MOS Fuarcılık'},
+  {name:'AEEDC Dubai 2027',country:'امارات',city:'دبی',start:'2027-01-19',end:'2027-01-21',industry:'تجهیزات پزشکی و دندان‌پزشکی',venue:'Dubai World Trade Centre',source:'https://www.dwtc.com/en/events/',organizer:'Dubai World Trade Centre'},
+  {name:'World Health Expo Dubai 2027',country:'امارات',city:'دبی',start:'2027-01-25',end:'2027-01-28',industry:'سلامت و تجهیزات پزشکی',venue:'Dubai World Trade Centre',source:'https://www.dwtc.com/en/events/',organizer:'Dubai World Trade Centre'},
+  {name:'Aircraft Interiors Middle East & MRO ME 2027',country:'امارات',city:'دبی',start:'2027-02-02',end:'2027-02-03',industry:'هوانوردی و حمل‌ونقل',venue:'Dubai World Trade Centre',source:'https://www.dwtc.com/en/events/',organizer:'Dubai World Trade Centre'},
+  {name:'Breakbulk Middle East 2027',country:'امارات',city:'دبی',start:'2027-02-02',end:'2027-02-03',industry:'لجستیک و حمل بار',venue:'Dubai World Trade Centre',source:'https://www.dwtc.com/en/events/',organizer:'Dubai World Trade Centre'},
+  {name:'International Istanbul Yarn Fair 2027',country:'ترکیه',city:'استانبول',start:'2027-03-17',end:'2027-03-19',industry:'نساجی و نخ',venue:'TÜYAP Fair and Congress Center',source:'https://tuyap.com.tr/en/istanbul/fair-calendar',organizer:'TÜYAP'},
+  {name:'Franchise Istanbul Expo 2027',country:'ترکیه',city:'استانبول',start:'2027-03-18',end:'2027-03-21',industry:'فرانچایز و کسب‌وکار',venue:'TÜYAP Fair and Congress Center',source:'https://tuyap.com.tr/en/istanbul/fair-calendar',organizer:'TÜYAP'},
+  {name:'Automechanika Istanbul 2027',country:'ترکیه',city:'استانبول',start:'2027-03-24',end:'2027-03-27',industry:'خودرو و قطعات',venue:'TÜYAP Fair and Congress Center',source:'https://tuyap.com.tr/en/istanbul/fair-calendar',organizer:'Messe Frankfurt و TÜYAP'},
+  {name:'Dubai WoodShow 2027',country:'امارات',city:'دبی',start:'2027-04-06',end:'2027-04-08',industry:'چوب و صنایع مبلمان',venue:'Dubai World Trade Centre',source:'https://tuyap.com.tr/en/sectors/furniture-decoration-carpet-housewares',organizer:'Dubai WoodShow'},
+  {name:'International Exhibition for Water Management 2027',country:'آذربایجان',city:'باکو',start:'2027-04-14',end:'2027-04-16',industry:'آب و مدیریت منابع',venue:'Baku Expo Center',source:'https://iteca.az/en/exhibitions',organizer:'Iteca Caspian'},
+  {name:'Expomed Eurasia 2027',country:'ترکیه',city:'استانبول',start:'2027-04-15',end:'2027-04-18',industry:'تجهیزات پزشکی',venue:'TÜYAP Fair and Congress Center',source:'https://tuyap.com.tr/en/istanbul/fair-calendar',organizer:'TÜYAP'},
+  {name:'Turkeybuild Istanbul 2027',country:'ترکیه',city:'استانبول',start:'2027-04-27',end:'2027-04-30',industry:'ساختمان و مصالح',venue:'TÜYAP Fair and Congress Center',source:'https://tuyap.com.tr/en/istanbul/fair-calendar',organizer:'TÜYAP'},
+  {name:'Azerbaijan International Agriculture Exhibition 2027',country:'آذربایجان',city:'باکو',start:'2027-05-19',end:'2027-05-22',industry:'کشاورزی و ماشین‌آلات',venue:'Baku Expo Center',source:'https://iteca.az/en/exhibitions',organizer:'Iteca Caspian'},
+  {name:'Azerbaijan International Food Industry Exhibition 2027',country:'آذربایجان',city:'باکو',start:'2027-05-19',end:'2027-05-22',industry:'صنایع غذایی',venue:'Baku Expo Center',source:'https://iteca.az/en/exhibitions',organizer:'Iteca Caspian'},
+  {name:'Baku Energy Week 2027',country:'آذربایجان',city:'باکو',start:'2027-06-02',end:'2027-06-04',industry:'انرژی و نفت و گاز',venue:'Baku Expo Center',source:'https://iteca.az/en/exhibitions',organizer:'Iteca Caspian'},
+  {name:'Caspian Transport, Transit and Logistics Exhibition 2027',country:'آذربایجان',city:'باکو',start:'2027-06-02',end:'2027-06-04',industry:'حمل‌ونقل و لجستیک',venue:'Baku Expo Center',source:'https://iteca.az/en/exhibitions',organizer:'Iteca Caspian'},
+  {name:'Caspian Mining and Metallurgy Exhibition 2027',country:'آذربایجان',city:'باکو',start:'2027-06-30',end:'2027-07-02',industry:'معدن و فلزات',venue:'Baku Expo Center',source:'https://iteca.az/en/exhibitions',organizer:'Iteca Caspian'},
+  {name:'Caspian Construction Week 2027',country:'آذربایجان',city:'باکو',start:'2027-10-12',end:'2027-10-14',industry:'ساختمان و تأسیسات',venue:'Baku Expo Center',source:'https://iteca.az/en/exhibitions',organizer:'Iteca Caspian'},
+  {name:'Azerbaijan Lifestyle & Consumer Industries Expo 2027',country:'آذربایجان',city:'باکو',start:'2027-11-18',end:'2027-11-20',industry:'کالاهای مصرفی',venue:'Baku Expo Center',source:'https://iteca.az/en/exhibitions',organizer:'Iteca Caspian'}
 ];
-
-const allExhibitions = destinations.flatMap(d =>
-  d.exhibitions.map(ex => ({
-    ...ex,
-    destination: d.name,
-    slug: d.slug,
-  }))
-);
-
-const months = [
-  'ژانویه', 'فوریه', 'مارس', 'آوریل', 'مه', 'ژوئن',
-  'ژوئیه', 'اوت', 'سپتامبر', 'اکتبر', 'نوامبر', 'دسامبر'
-];
-
-const countries = [...new Set(destinations.map(d => d.name))];
-const industries = [...new Set(allExhibitions.map(e => e.industry))];
+const countries = [...new Set(events.map((e) => e.country))].sort();
+const industries = [...new Set(events.map((e) => e.industry))].sort();
 ---
 
 <Layout
-  title="تقویم نمایشگاه‌های تجاری ۲۰۲۶-۲۰۲۷ | آکای بیزینس"
-  description="تقویم کامل نمایشگاه‌های تجاری در استانبول، آنتالیا، ارمنستان، باکو، روسیه، عراق، قطر، عمان، امارات و تاجیکستان. فیلتر بر اساس ماه، کشور و صنعت."
+  title="تقویم نمایشگاه‌های تجاری ۲۰۲۷ | منابع رسمی | آکای بیزینس"
+  description="تقویم گزیده نمایشگاه‌های تجاری ۲۰۲۷ ترکیه، امارات و آذربایجان با تاریخ، شهر، صنعت و لینک مستقیم به تقویم رسمی برگزارکننده."
 >
-  <section class="hero">
-    <div class="hero-bg">
-      <img src="https://images.pexels.com/photos/37503303/pexels-photo-37503303.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="تصویر فضای نمایشگاه داخلی شلوغ" loading="eager" fetchpriority="high" />
-    </div>
-    <div class="container hero-content">
-      <h1>تقویم نمایشگاه‌های تجاری</h1>
-      <p>لیست کامل نمایشگاه‌های ۲۰۲۶-۲۰۲۷ در ۱۰ مقصد تجاری. فیلتر بر اساس ماه، کشور و صنعت.</p>
+  <section class="calendar-hero">
+    <div class="container">
+      <span class="eyebrow">AKAYBIZ · EXHIBITION INTELLIGENCE</span>
+      <h1>تقویم نمایشگاه‌های تجاری ۲۰۲۷</h1>
+      <p>رویدادهای منتخب منطقه با تاریخ‌های قابل‌ردیابی و لینک مستقیم به برگزارکننده؛ برای برنامه‌ریزی سفر تجاری با اطلاعات قابل بررسی.</p>
+      <div class="hero-meta"><span>۲۳ رویداد ثبت‌شده</span><span>۳ کشور دارای تاریخ تأییدشده</span><span>بدون API پولی</span></div>
     </div>
   </section>
-
-  <div class="container section">
+  <main class="container calendar-wrap">
     <Breadcrumbs items={breadcrumbItems} />
-
-    <div class="quick-answer">
-      <h2>پاسخ سریع</h2>
-      <p>تقویم نمایشگاه‌های آکای بیزینس شامل بیش از ۳۰ نمایشگاه در ۱۰ کشور است. بزرگ‌ترین نمایشگاه‌ها شامل MosBuild (مسکو)، Gulfood (دبی)، ANFAS (آنتالیا) و Baghdad International Fair هستند. برای ثبت‌نام در هر نمایشگاه با آکای بیزینس تماس بگیرید.</p>
-    </div>
-
-    <div class="filter-controls" id="filters">
-      <div class="filter-group">
-        <label>کشور</label>
-        <select id="filter-country">
-          <option value="">همه کشورها</option>
-          {countries.map(c => <option value={c}>{c}</option>)}
-        </select>
-      </div>
-      <div class="filter-group">
-        <label>صنعت</label>
-        <select id="filter-industry">
-          <option value="">همه صنایع</option>
-          {industries.map(i => <option value={i}>{i}</option>)}
-        </select>
-      </div>
-      <div class="filter-group">
-        <label>ماه</label>
-        <select id="filter-month">
-          <option value="">همه ماه‌ها</option>
-          {months.map(m => <option value={m}>{m}</option>)}
-        </select>
-      </div>
-    </div>
-
-    <table class="cost-table exhibition-table" id="exhibition-table">
-      <thead>
-        <tr>
-          <th>نام نمایشگاه</th>
-          <th>کشور</th>
-          <th>تاریخ</th>
-          <th>صنعت</th>
-          <th>تور</th>
-        </tr>
-      </thead>
-      <tbody>
-        {allExhibitions.map(ex => (
-          <tr data-country={ex.destination} data-industry={ex.industry} data-date={ex.date}>
-            <td style="font-weight: 600;">{ex.name}</td>
-            <td>{ex.destination}</td>
-            <td>{ex.date}</td>
-            <td>{ex.industry}</td>
-            <td><a href={`/${ex.slug}`} style="color: var(--gold); font-weight: 600;">مشاهده ←</a></td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  </div>
+    <section class="notice">
+      <strong>درباره اعتبار تاریخ‌ها</strong>
+      <p>اطلاعات این صفحه از تقویم رسمی برگزارکنندگان و مراکز نمایشگاهی گردآوری شده است. این صفحه به API اختصاصی متصل نیست؛ منابع رسمی رایگان‌اند و فهرست به‌صورت دوره‌ای بازبینی می‌شود. پیش از رزرو پرواز یا هتل، تاریخ و شرایط بازدید را در وب‌سایت برگزارکننده دوباره بررسی کنید.</p>
+      <small>آخرین بازبینی منابع: ۳۰ دسامبر ۲۰۲۶</small>
+    </section>
+    <section class="filters" aria-label="فیلتر نمایشگاه‌ها">
+      <label>کشور<select id="country-filter"><option value="">همه کشورها</option>{countries.map((v) => <option value={v}>{v}</option>)}</select></label>
+      <label>صنعت<select id="industry-filter"><option value="">همه صنایع</option>{industries.map((v) => <option value={v}>{v}</option>)}</select></label>
+      <label>ماه برگزاری<select id="month-filter"><option value="">همه ماه‌ها</option>{Array.from({length:12},(_,i)=>i+1).map((m)=><option value={String(m).padStart(2,'0')}>{new Intl.DateTimeFormat('fa-IR',{month:'long'}).format(new Date(2027,m-1,1))}</option>)}</select></label>
+      <button type="button" id="reset-filters">پاک‌کردن فیلترها</button>
+    </section>
+    <div class="results-line"><strong id="result-count">۲۳ رویداد</strong><span>برای تأیید نهایی، منبع رسمی هر رویداد را باز کنید.</span></div>
+    <section class="event-grid" id="event-grid">
+      {events.map((event) => (
+        <article class="event-card" data-country={event.country} data-industry={event.industry} data-month={event.start.slice(5,7)}>
+          <div class="event-top"><span>{event.country} · {event.city}</span><b>۲۰۲۷</b></div>
+          <h2>{event.name}</h2>
+          <div class="event-date"><span>شروع</span><time datetime={event.start}>{new Intl.DateTimeFormat('fa-IR',{dateStyle:'medium'}).format(new Date(event.start+'T12:00:00'))}</time><span>تا</span><time datetime={event.end}>{new Intl.DateTimeFormat('fa-IR',{dateStyle:'medium'}).format(new Date(event.end+'T12:00:00'))}</time></div>
+          <p class="industry">{event.industry}</p><p class="venue">{event.venue}</p>
+          <div class="event-actions"><a href={event.source} target="_blank" rel="noopener noreferrer">مشاهده منبع رسمی ↗</a><a href="/تماس-با-ما">درخواست تور</a></div>
+          <small>برگزارکننده / منبع: {event.organizer}</small>
+        </article>
+      ))}
+    </section>
+    <p id="empty-state" class="empty-state" hidden>برای این فیلترها رویدادی در تقویم تأییدشده ثبت نشده است.</p>
+    <section class="coverage">
+      <h2>وضعیت پوشش کشورها</h2>
+      <p>در این نسخه فقط رویدادهایی نمایش داده می‌شوند که تاریخ آن‌ها در منبع رسمی قابل بررسی بوده است. برای ارمنستان، روسیه، عراق، قطر، عمان و سایر مقاصد، تا زمان یافتن تقویم رسمی و تاریخ قابل استناد، رویداد حدسی منتشر نمی‌کنیم.</p>
+      <a href="https://tuyap.com.tr/en/istanbul/fair-calendar" target="_blank" rel="noopener noreferrer">تقویم رسمی TÜYAP</a>
+      <a href="https://www.dwtc.com/en/events/" target="_blank" rel="noopener noreferrer">تقویم Dubai World Trade Centre</a>
+      <a href="https://iteca.az/en/exhibitions" target="_blank" rel="noopener noreferrer">تقویم رسمی Iteca Caspian</a>
+    </section>
+  </main>
 </Layout>
 
-<script is:inline>
-  function filterTable() {
-    const country = document.getElementById('filter-country')?.value || '';
-    const industry = document.getElementById('filter-industry')?.value || '';
-    const month = document.getElementById('filter-month')?.value || '';
-
-    document.querySelectorAll('#exhibition-table tbody tr').forEach(row => {
-      const rowCountry = row.dataset.country || '';
-      const rowIndustry = row.dataset.industry || '';
-      const rowDate = row.dataset.date || '';
-
-      const countryMatch = !country || rowCountry === country;
-      const industryMatch = !industry || rowIndustry === industry;
-      const monthMatch = !month || rowDate.includes(month);
-
-      row.style.display = (countryMatch && industryMatch && monthMatch) ? '' : 'none';
+<script>
+  const country = document.querySelector('#country-filter');
+  const industry = document.querySelector('#industry-filter');
+  const month = document.querySelector('#month-filter');
+  const cards = Array.from(document.querySelectorAll('.event-card'));
+  const count = document.querySelector('#result-count');
+  const empty = document.querySelector('#empty-state');
+  function filterEvents() {
+    let visible = 0;
+    cards.forEach((card) => {
+      const match = (!country.value || card.dataset.country === country.value)
+        && (!industry.value || card.dataset.industry === industry.value)
+        && (!month.value || card.dataset.month === month.value);
+      card.hidden = !match;
+      if (match) visible++;
     });
+    count.textContent = new Intl.NumberFormat('fa-IR').format(visible) + ' رویداد';
+    empty.hidden = visible !== 0;
   }
-
-  document.addEventListener('DOMContentLoaded', () => {
-    document.getElementById('filter-country')?.addEventListener('change', filterTable);
-    document.getElementById('filter-industry')?.addEventListener('change', filterTable);
-    document.getElementById('filter-month')?.addEventListener('change', filterTable);
+  [country, industry, month].forEach((el) => el.addEventListener('change', filterEvents));
+  document.querySelector('#reset-filters').addEventListener('click', () => {
+    country.value = ''; industry.value = ''; month.value = ''; filterEvents();
   });
 </script>
 
 <style>
-  .filter-controls {
-    display: flex;
-    gap: 1.5rem;
-    margin: 2rem 0;
-    flex-wrap: wrap;
-  }
-
-  .filter-group {
-    flex: 1;
-    min-width: 200px;
-  }
-
-  .filter-group label {
-    display: block;
-    font-weight: 600;
-    color: var(--navy);
-    margin-bottom: 0.5rem;
-    font-size: 0.9rem;
-  }
-
-  .filter-group select {
-    width: 100%;
-    padding: 0.75rem 1rem;
-    border: 2px solid var(--gray-200);
-    border-radius: var(--radius-md);
-    font-family: var(--font-vazir);
-    font-size: 0.95rem;
-    background: var(--white);
-    cursor: pointer;
-    transition: border-color 0.2s;
-  }
-
-  .filter-group select:focus {
-    outline: none;
-    border-color: var(--gold);
-  }
+  .calendar-hero{background:radial-gradient(circle at 15% 15%,#28445f 0,transparent 38%),linear-gradient(120deg,#101f32,#1d344b);color:#fff;padding:clamp(3.5rem,8vw,6.5rem) 0}
+  .eyebrow{color:#d7b66a;font:700 .75rem/1.5 Inter,sans-serif;letter-spacing:.14em}
+  .calendar-hero h1{margin:1rem 0 .8rem;color:#fff;font-size:clamp(2rem,5vw,3.7rem);line-height:1.25}
+  .calendar-hero p{max-width:760px;color:#d8e0e8;font-size:1.08rem;line-height:2}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.8rem}
+  .hero-meta span{border:1px solid #ffffff35;border-radius:999px;padding:.45rem .85rem;color:#f3e7c8;font-size:.82rem}
+  .calendar-wrap{padding-top:1.5rem;padding-bottom:5rem}
+  .notice{margin:1.5rem 0 2rem;padding:1.2rem 1.4rem;border:1px solid var(--gray-200);border-right:4px solid var(--gold);border-radius:var(--radius-md);background:var(--gray-50)}
+  .notice p{margin:.45rem 0;line-height:1.9;color:var(--gray-700)}
+  .notice small,.event-card small{color:var(--gray-500);font-size:.78rem}
+  .filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:1rem;align-items:end;margin:2rem 0 1.4rem}
+  .filters label{display:grid;gap:.5rem;color:var(--navy);font-size:.88rem;font-weight:700}
+  .filters select,.filters button{min-height:46px;padding:.65rem .8rem;border:1px solid var(--gray-200);border-radius:var(--radius-md);background:#fff;color:var(--gray-800);font:inherit}
+  .filters button{cursor:pointer;background:var(--navy);color:#fff;border-color:var(--navy)}
+  .results-line{display:flex;justify-content:space-between;gap:1rem;margin:1.4rem 0;color:var(--gray-500);font-size:.85rem}
+  .results-line strong{color:var(--navy)}
+  .event-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+  .event-card{min-width:0;padding:1.25rem;border:1px solid var(--gray-200);border-radius:var(--radius-lg);background:#fff;box-shadow:var(--shadow-sm);transition:transform .2s,box-shadow .2s}
+  .event-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+  .event-card[hidden]{display:none}
+  .event-top{display:flex;justify-content:space-between;gap:.8rem;color:var(--gray-500);font-size:.78rem}
+  .event-top b{color:var(--gold)}
+  .event-card h2{margin:.9rem 0;color:var(--navy);font-size:1.08rem;line-height:1.7}
+  .event-date{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem;color:var(--navy);font-weight:700}
+  .event-date span{color:var(--gray-500);font-size:.78rem;font-weight:400}
+  .industry{display:inline-block;margin:.9rem 0 .2rem;padding:.25rem .65rem;border-radius:999px;background:var(--gray-100);color:var(--gray-700);font-size:.78rem}
+  .venue{margin:.5rem 0 1rem;color:var(--gray-600);font-size:.85rem}
+  .event-actions{display:flex;flex-wrap:wrap;gap:1rem;padding-top:.9rem;border-top:1px solid var(--gray-100);margin-bottom:.7rem}
+  .event-actions a,.coverage a{color:var(--navy);font-size:.85rem;font-weight:700;text-decoration:none}
+  .event-actions a:last-child{color:#9a762e}
+  .empty-state{padding:2rem;text-align:center;color:var(--gray-600)}
+  .coverage{margin-top:3rem;padding-top:2rem;border-top:1px solid var(--gray-200)}
+  .coverage h2{color:var(--navy);font-size:1.35rem}
+  .coverage p{color:var(--gray-600);line-height:2}
+  .coverage a{display:inline-block;margin:.4rem 1rem .4rem 0;text-decoration:underline}
+  @media(max-width:760px){.filters{grid-template-columns:1fr 1fr}.filters button{grid-column:1/-1}.event-grid{grid-template-columns:1fr}.results-line{flex-direction:column}}
+  @media(max-width:430px){.filters{grid-template-columns:1fr}}
 </style>
