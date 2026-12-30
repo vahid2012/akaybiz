@@ -154,7 +154,7 @@ const breadcrumbItems = [
 
     const waMessage = `سلام آکای بیزینس،\n\nدرخواست استعلام تور تجاری/نمایشگاهی:\nنام: ${name}\nتلفن: ${phone}\nشرکت: ${company || '-'}\nمقصد: ${destination || '-'}\nنوع تور: ${service || '-'}\nتوضیحات: ${message || '-'}`;
 
-    window.open(`https://wa.me/989143403431?text=${encodeURIComponent(waMessage)}`, '_blank', 'noopener,noreferrer');
+    document.getElementById('whatsapp-send-link').href = `https://wa.me/989143403431?text=${encodeURIComponent(waMessage)}`;
 
     form.style.display = 'none';
     document.getElementById('form-success').style.display = 'block';
