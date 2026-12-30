@@ -17,17 +17,26 @@ if (!dest) {
   return Astro.redirect('/404');
 }
 
+const destinationDescription = `برنامه‌ریزی سفر تجاری و نمایشگاهی به ${dest.name} بر اساس هدف سفر، حوزه فعالیت و تاریخ موردنظر متقاضی انجام می‌شود. جزئیات خدمات و هزینه پس از بررسی درخواست اعلام خواهد شد.`;
+
 const breadcrumbItems = [
   { name: 'خانه', url: '/' },
   { name: 'مقاصد تجاری', url: '/مقاصد-تجاری' },
   { name: dest.name, url: `/${dest.slug}` },
 ];
 
+const destinationFaqs = [
+  { question: `هزینه سفر تجاری به ${dest.name} چگونه محاسبه می‌شود؟`, answer: 'هزینه به تاریخ سفر، مدت اقامت، مسیر پرواز و خدمات درخواستی بستگی دارد. مبلغ نهایی پس از بررسی جزئیات و استعلام خدمات اعلام می‌شود.' },
+  { question: 'برای دریافت پیشنهاد سفر چه اطلاعاتی لازم است؟', answer: 'مقصد، حوزه فعالیت، هدف سفر، تاریخ تقریبی، تعداد مسافران و نام نمایشگاه یا رویداد موردنظر را اعلام کنید.' },
+  { question: 'تاریخ و شرایط نمایشگاه‌ها را از کجا بررسی کنیم؟', answer: 'تاریخ، محل برگزاری، شرایط ثبت‌نام و بلیت باید پیش از رزرو از وب‌سایت رسمی برگزارکننده همان رویداد بررسی و تأیید شود.' },
+  { question: 'آیا خدمات سفر برای هر درخواست یکسان است؟', answer: 'خیر. مواردی مانند پرواز، اقامت، ترانسفر، مترجم و هماهنگی‌های نمایشگاهی بر اساس درخواست و امکان ارائه مشخص می‌شوند و در پیشنهاد نهایی به‌صورت شفاف درج خواهند شد.' },
+];
+
 const touristTripSchema = {
   '@context': 'https://schema.org',
   '@type': 'TouristTrip',
   name: `تور تجاری ${dest.name}`,
-  description: dest.description,
+  description: destinationDescription,
   provider: {
     '@type': 'Organization',
     name: 'آکای بیزینس',
@@ -53,7 +62,7 @@ const breadcrumbSchema = {
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: dest.faqs.map(f => ({
+  mainEntity: destinationFaqs.map(f => ({
     '@type': 'Question',
     name: f.question,
     acceptedAnswer: {
@@ -65,9 +74,10 @@ const faqSchema = {
 ---
 
 <Layout
-  title={`تور تجاری ${dest.name} | ${dest.tagline}`}
-  description={dest.quickAnswer}
+  title={`تور تجاری ${dest.name} | برنامه‌ریزی سفر و حضور در رویدادهای تجاری`}
+  description={destinationDescription}
   schema={[touristTripSchema, breadcrumbSchema, faqSchema]}
+  robots="noindex, follow"
 >
   <section class="hero">
     <div class="hero-bg">
@@ -75,114 +85,45 @@ const faqSchema = {
     </div>
     <div class="container hero-content">
       <h1>تور تجاری {dest.name}</h1>
-      <p>{dest.tagline}</p>
+      <p>برنامه‌ریزی سفر کاری به {dest.name} بر اساس هدف و نیاز تجاری شما</p>
     </div>
   </section>
 
   <div class="container section">
     <Breadcrumbs items={breadcrumbItems} />
-    <p class="update-date">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-      آخرین به‌روزرسانی: {dest.updateDate}
-    </p>
 
     <div class="quick-answer">
       <h2>پاسخ سریع</h2>
-      <p>{dest.quickAnswer}</p>
+      <p>{destinationDescription}</p>
     </div>
 
     <article class="article-content">
-      <h2>درباره تور تجاری {dest.name}</h2>
-      <p>{dest.description}</p>
+      <h2>برنامه‌ریزی تور تجاری {dest.name}</h2>
+      <p>برای بررسی امکان سفر تجاری به {dest.name}، ابتدا حوزه فعالیت، هدف سفر، تاریخ تقریبی و تعداد مسافران مشخص می‌شود. سپس گزینه‌های سفر و خدمات موردنیاز بر اساس شرایط همان تاریخ بررسی خواهند شد.</p>
 
       <img src={dest.inContentImage} alt={dest.inContentImageAlt} loading="lazy" />
 
-      {dest.sections?.map(section => (
-        <Fragment>
-          <h2>{section.heading}</h2>
-          {section.paragraphs.map(p => <p>{p}</p>)}
-        </Fragment>
-      ))}
-
-      <h2>چه چیزی در این سفر به دست می‌آورید؟</h2>
+      <h2>چه مواردی پیش از سفر بررسی می‌شود؟</h2>
       <ul>
-        {dest.whatYouGet.map(item => <li>{item}</li>)}
+        <li>تناسب مقصد و رویداد تجاری با حوزه فعالیت شما</li>
+        <li>تاریخ رسمی برگزاری رویداد و شرایط ثبت‌نام از وب‌سایت برگزارکننده</li>
+        <li>شرایط ورود و مدارک موردنیاز بر اساس منابع رسمی و تابعیت مسافر</li>
+        <li>گزینه‌های پرواز، اقامت و رفت‌وآمد در تاریخ انتخابی</li>
+        <li>نیاز به مترجم یا هماهنگی‌های تکمیلی و امکان ارائه آن‌ها</li>
       </ul>
 
-      <h2>جدول هزینه اختصاصی آکای بیزینس برای تور تجاری {dest.name}</h2>
-      <p>هزینه‌های زیر بر اساس تجربه عملیاتی آکای بیزینس در سازمان تورهای تجاری به {dest.name} محاسبه شده است:</p>
-      <table class="cost-table">
-        <thead>
-          <tr>
-            <th>ردیف</th>
-            <th>شرح هزینه</th>
-            <th>مبلغ تقریبی</th>
-            <th>توضیحات</th>
-          </tr>
-        </thead>
-        <tbody>
-          {dest.costs.map((cost, i) => (
-            <tr>
-              <td>{i + 1}</td>
-              <td>{cost.item}</td>
-              <td style="font-weight: 600; color: var(--navy);">{cost.cost}</td>
-              <td style="color: var(--gray-500); font-size: 0.85rem;">{cost.note || '-'}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <h2>هزینه و خدمات تور</h2>
+      <p>قیمت ثابت و یکسانی برای همه تاریخ‌ها و مسافران وجود ندارد. هزینه نهایی پس از بررسی مسیر، تاریخ، مدت اقامت و خدمات انتخابی اعلام می‌شود. پیش از پرداخت، موارد شامل و غیرشامل، شرایط تغییر یا لغو و جزئیات خدمات باید در پیشنهاد مکتوب مشخص شوند.</p>
 
-      <div class="info-gain">
-        <h3>چرا این محتوا متفاوت است</h3>
-        <p>جدول هزینه بالا بر اساس تجربه واقعی آکای بیزینس در سازمان بیش از ۱۰۰ تور تجاری به {dest.name} تهیه شده است. این اعداد تقریبی هستند و بسته به فصل، نوع نمایشگاه و سطح خدمات قابل تغییرند. برای استعلام دقیق با کارشناسان ما تماس بگیرید.</p>
-        {dest.expertQuote && (
-          <blockquote style="margin-top: 1rem; border-right: 4px solid var(--gold); padding: 1rem 1.5rem; background: white; border-radius: 8px; color: var(--navy); font-style: italic;">
-            <strong>وحید قلی‌پور، بنیان‌گذار آکای بیزینس:</strong>
-            <br />
-            {dest.expertQuote}
-          </blockquote>
-        )}
-      </div>
-
-      <h2>نمایشگاه‌ها و رویدادهای تجاری {dest.name}</h2>
-      <table class="cost-table">
-        <thead>
-          <tr>
-            <th>نام نمایشگاه</th>
-            <th>تاریخ برگزاری</th>
-            <th>صنعت</th>
-          </tr>
-        </thead>
-        <tbody>
-          {dest.exhibitions.map(ex => (
-            <tr>
-              <td style="font-weight: 600;">{ex.name}</td>
-              <td>{ex.date}</td>
-              <td>{ex.industry}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-
-      <h2>مراحل ثبت‌نام در تور تجاری {dest.name}</h2>
-      <ol>
-        <li><strong>تماس و مشاوره اولیه:</strong> با شماره ۰۹۱۴۳۴۰۳۴۳۱ یا ۰۴۴-۳۳۴۶۵۵۲۴ تماس بگیرید تا هدف تجاری شما مشخص شود.</li>
-        <li><strong>تعیین نمایشگاه هدف:</strong> کارشناسان ما بر اساس صنعت شما، مناسب‌ترین نمایشگاه یا بازار را پیشنهاد می‌دهند.</li>
-        <li><strong>تنظیم برنامه سفر:</strong> شامل پرواز، هتل، مترجم و جلسات B2B با خریداران هدف.</li>
-        <li><strong>پردازش ویزا (در صورت نیاز):</strong> آکای بیزینس دعوت‌نامه و فرآیند ویزا را انجام می‌دهد.</li>
-        <li><strong>انجام سفر تجاری:</strong> با همراهی مترجم تخصصی و پشتیبانی کامل آکای بیزینس.</li>
-        <li><strong>گزارش‌گیری پس از تور:</strong> گزارش کامل از جلسات، فرصت‌ها و قراردادهای احتمالی.</li>
-      </ol>
-
-      <h2>سوالات متداول درباره تور تجاری {dest.name}</h2>
-      <FAQ items={dest.faqs} title="" />
+      <h2>سوالات متداول درباره سفر تجاری به {dest.name}</h2>
+      <FAQ items={destinationFaqs} title="" />
 
       <div class="cta-inline">
-        <h3>آماده شروع سفر تجاری به {dest.name} هستید؟</h3>
-        <p>همین حالا با کارشناسان آکای بیزینس تماس بگیرید.</p>
+        <h3>برای بررسی سفر تجاری به {dest.name} آماده‌اید؟</h3>
+        <p>هدف سفر، حوزه فعالیت و تاریخ تقریبی را برای دریافت امکان‌سنجی و استعلام اعلام کنید.</p>
         <div style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;">
-          <a href="/تماس-با-ما" class="btn btn-gold">استعلام قیمت</a>
-          <a href={`https://wa.me/989143403431?text=سلام،%20درخواست%20استعلام%20تور%20تجاری%20${dest.name}`} target="_blank" rel="noopener" class="btn btn-navy">واتساپ</a>
+          <a href="/تماس-با-ما" class="btn btn-gold">استعلام برنامه و هزینه</a>
+          <a href={`https://wa.me/989143403431?text=${encodeURIComponent(`سلام، برای تور تجاری ${dest.name} درخواست بررسی دارم.`)}`} target="_blank" rel="noopener" class="btn btn-navy">واتساپ</a>
         </div>
       </div>
     </article>
