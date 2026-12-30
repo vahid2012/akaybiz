@@ -10,14 +10,14 @@ const breadcrumbItems = [
 const services = [
   {
     title: 'تور نمایشگاهی',
-    slug: 'تور-نمایشگاهی',
+    href: '/خدمات/تور-نمایشگاهی',
     desc: 'برنامه‌ریزی سفر برای حضور هدفمند در نمایشگاه‌های تخصصی منطقه؛ شامل هماهنگی‌های سفر و بررسی جزئیات ثبت‌نام و بازدید.',
     image: 'https://images.pexels.com/photos/19425033/pexels-photo-19425033.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
     alt: 'سالن نمایشگاه تجاری با غرفه‌ها و بازدیدکنندگان',
   },
   {
     title: 'تور تجاری',
-    slug: 'تور-نمایشگاهی',
+    href: '/مقاصد-تجاری',
     desc: 'برنامه‌ریزی سفر تجاری متناسب با مقصد، صنعت و هدف سفر؛ برای دریافت جزئیات برنامه و خدمات قابل ارائه استعلام بگیرید.',
     image: 'https://images.pexels.com/photos/7947854/pexels-photo-7947854.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
     alt: 'جلسه برنامه‌ریزی سفر و مذاکره تجاری',
@@ -49,7 +49,7 @@ const services = [
 
     <div class="services-grid">
       {services.map(s => (
-        <a href={`/خدمات/${s.slug}`} class="card service-detail-card">
+        <a href={s.href} class="card service-detail-card">
           <div class="service-detail-img">
             <img src={s.image} alt={s.alt} loading="lazy" />
           </div>
